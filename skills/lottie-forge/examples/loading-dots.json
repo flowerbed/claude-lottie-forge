@@ -1,0 +1,15 @@
+{
+  "name": "loading-dots",
+  "width": 512, "height": 512, "fps": 60, "duration": 1.2,
+  "layers": [
+    { "name": "d1", "type": "ellipse", "size": [64, 64], "fill": "#a78bfa", "position": [156, 256],
+      "animate": { "position": [[0, [156, 256], "outCubic"], [0.2, [156, 196], "inCubic"], [0.4, [156, 256], "hold"], [1.2, [156, 256]]],
+                   "scale": [[0.38, [100, 100], "outQuad"], [0.46, [118, 84], "outBack"], [0.62, [100, 100]]] } },
+    { "name": "d2", "type": "ellipse", "size": [64, 64], "fill": "#818cf8", "position": [256, 256],
+      "animate": { "position": [[0, [256, 256], "hold"], [0.15, [256, 256], "outCubic"], [0.35, [256, 196], "inCubic"], [0.55, [256, 256], "hold"], [1.2, [256, 256]]],
+                   "scale": [[0.53, [100, 100], "outQuad"], [0.61, [118, 84], "outBack"], [0.77, [100, 100]]] } },
+    { "name": "d3", "type": "ellipse", "size": [64, 64], "fill": "#60a5fa", "position": [356, 256],
+      "animate": { "position": [[0, [356, 256], "hold"], [0.3, [356, 256], "outCubic"], [0.5, [356, 196], "inCubic"], [0.7, [356, 256], "hold"], [1.2, [356, 256]]],
+                   "scale": [[0.68, [100, 100], "outQuad"], [0.76, [118, 84], "outBack"], [0.92, [100, 100]]] } }
+  ]
+}

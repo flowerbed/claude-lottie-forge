@@ -1,0 +1,5 @@
+{
+  "name": "claude-lottie-forge",
+  "owner": { "name": "AI Samson" },
+  "plugins": [ { "name": "lottie-forge", "source": "./", "description": "Generate real Lottie JSON animations (icons, loaders, success states, confetti) from a simple spec, and render them to video or GIF." } ]
+}

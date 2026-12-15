@@ -1,0 +1,384 @@
+{
+  "name": "bell",
+  "width": 512,
+  "height": 512,
+  "fps": 60,
+  "duration": 2.0,
+  "layers": [
+    {
+      "name": "waves",
+      "position": [
+        256,
+        250
+      ],
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M -150 -50 C -168 -20 -168 20 -150 50",
+          "stroke": {
+            "color": "#fbbf24",
+            "width": 14
+          },
+          "trim": {
+            "end": 0
+          },
+          "animate": {
+            "trimEnd": [
+              [
+                0.15,
+                0,
+                "outCubic"
+              ],
+              [
+                0.5,
+                100
+              ]
+            ],
+            "trimStart": [
+              [
+                0.6,
+                0,
+                "inCubic"
+              ],
+              [
+                0.95,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "d": "M 150 -50 C 168 -20 168 20 150 50",
+          "stroke": {
+            "color": "#fbbf24",
+            "width": 14
+          },
+          "trim": {
+            "end": 0
+          },
+          "animate": {
+            "trimEnd": [
+              [
+                0.15,
+                0,
+                "outCubic"
+              ],
+              [
+                0.5,
+                100
+              ]
+            ],
+            "trimStart": [
+              [
+                0.6,
+                0,
+                "inCubic"
+              ],
+              [
+                0.95,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "d": "M -186 -80 C -214 -30 -214 30 -186 80",
+          "stroke": {
+            "color": "#fbbf24",
+            "width": 12,
+            "opacity": 60
+          },
+          "trim": {
+            "end": 0
+          },
+          "animate": {
+            "trimEnd": [
+              [
+                0.25,
+                0,
+                "outCubic"
+              ],
+              [
+                0.6,
+                100
+              ]
+            ],
+            "trimStart": [
+              [
+                0.7,
+                0,
+                "inCubic"
+              ],
+              [
+                1.05,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "d": "M 186 -80 C 214 -30 214 30 186 80",
+          "stroke": {
+            "color": "#fbbf24",
+            "width": 12,
+            "opacity": 60
+          },
+          "trim": {
+            "end": 0
+          },
+          "animate": {
+            "trimEnd": [
+              [
+                0.25,
+                0,
+                "outCubic"
+              ],
+              [
+                0.6,
+                100
+              ]
+            ],
+            "trimStart": [
+              [
+                0.7,
+                0,
+                "inCubic"
+              ],
+              [
+                1.05,
+                100
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "bell",
+      "position": [
+        256,
+        152
+      ],
+      "anchor": [
+        0,
+        -96
+      ],
+      "shapes": [
+        {
+          "type": "ellipse",
+          "size": [
+            30,
+            30
+          ],
+          "position": [
+            0,
+            -100
+          ],
+          "fill": "#f59e0b"
+        },
+        {
+          "type": "path",
+          "d": "M -96 50 C -80 36 -76 20 -76 -6 C -76 -56 -44 -88 0 -88 C 44 -88 76 -56 76 -6 C 76 20 80 36 96 50 Z",
+          "fill": "#fbbf24"
+        },
+        {
+          "type": "rect",
+          "size": [
+            216,
+            26
+          ],
+          "radius": 13,
+          "position": [
+            0,
+            56
+          ],
+          "fill": "#f59e0b"
+        },
+        {
+          "type": "path",
+          "d": "M -44 -40 C -40 -62 -24 -72 -8 -74",
+          "stroke": {
+            "color": "#fff7d6",
+            "width": 12,
+            "opacity": 75
+          }
+        }
+      ],
+      "animate": {
+        "rotation": [
+          [
+            0,
+            0,
+            "inOutSine"
+          ],
+          [
+            0.14,
+            16,
+            "inOutSine"
+          ],
+          [
+            0.3,
+            -14,
+            "inOutSine"
+          ],
+          [
+            0.46,
+            11,
+            "inOutSine"
+          ],
+          [
+            0.62,
+            -8,
+            "inOutSine"
+          ],
+          [
+            0.78,
+            5,
+            "inOutSine"
+          ],
+          [
+            0.94,
+            -2,
+            "inOutSine"
+          ],
+          [
+            1.08,
+            0
+          ]
+        ],
+        "scale": [
+          [
+            0,
+            92,
+            "outBack"
+          ],
+          [
+            0.3,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "name": "clapper",
+      "parent": "bell",
+      "type": "ellipse",
+      "size": [
+        44,
+        44
+      ],
+      "fill": "#f59e0b",
+      "position": [
+        0,
+        82
+      ],
+      "animate": {
+        "position": [
+          [
+            0.04,
+            [
+              0,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            0.2,
+            [
+              -14,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            0.36,
+            [
+              13,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            0.52,
+            [
+              -10,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            0.68,
+            [
+              7,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            0.84,
+            [
+              -3,
+              82
+            ],
+            "inOutSine"
+          ],
+          [
+            1.0,
+            [
+              0,
+              82
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "position": [
+        338,
+        150
+      ],
+      "shapes": [
+        {
+          "type": "ellipse",
+          "size": [
+            66,
+            66
+          ],
+          "fill": "#ef4444"
+        },
+        {
+          "type": "ellipse",
+          "size": [
+            22,
+            22
+          ],
+          "position": [
+            -12,
+            -12
+          ],
+          "fill": {
+            "color": "#ffffff",
+            "opacity": 35
+          }
+        }
+      ],
+      "animate": {
+        "scale": [
+          [
+            0.35,
+            0,
+            "outBackStrong"
+          ],
+          [
+            0.75,
+            100
+          ]
+        ]
+      }
+    }
+  ]
+}

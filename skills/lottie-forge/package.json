@@ -1,0 +1,1 @@
+{"type":"module","private":true,"dependencies":{"playwright":"^1.65.0"},"devDependencies":{"lottie-web":"^5.12.2"},"scripts":{"render":"node scripts/render.mjs","build":"node scripts/build.mjs","validate":"node scripts/validate.mjs"}}

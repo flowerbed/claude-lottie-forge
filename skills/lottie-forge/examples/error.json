@@ -1,0 +1,25 @@
+{
+  "name": "error",
+  "width": 512, "height": 512, "fps": 60, "duration": 2.0,
+  "layers": [
+    {
+      "name": "disc",
+      "type": "ellipse", "size": [300, 300], "fill": "#ef4444",
+      "animate": {
+        "scale": [[0, 0, "outBack"], [0.5, 100]],
+        "position": [[1.0, [256, 256], "inOutSine"], [1.08, [234, 256], "inOutSine"], [1.18, [276, 256], "inOutSine"], [1.28, [242, 256], "inOutSine"], [1.38, [268, 256], "inOutSine"], [1.48, [250, 256], "inOutSine"], [1.58, [256, 256]]]
+      }
+    },
+    {
+      "name": "cross",
+      "parent": "disc",
+      "position": [0, 0],
+      "shapes": [
+        { "type": "path", "d": "M -52 -52 L 52 52", "stroke": { "color": "#ffffff", "width": 30 }, "trim": { "end": 0 },
+          "animate": { "trimEnd": [[0.38, 0, "inOutCubic"], [0.66, 100]] } },
+        { "type": "path", "d": "M 52 -52 L -52 52", "stroke": { "color": "#ffffff", "width": 30 }, "trim": { "end": 0 },
+          "animate": { "trimEnd": [[0.58, 0, "inOutCubic"], [0.88, 100]] } }
+      ]
+    }
+  ]
+}

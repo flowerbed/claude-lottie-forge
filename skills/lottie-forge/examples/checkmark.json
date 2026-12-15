@@ -1,0 +1,178 @@
+{
+  "name": "checkmark",
+  "width": 512,
+  "height": 512,
+  "fps": 60,
+  "duration": 2.0,
+  "layers": [
+    {
+      "name": "pulse ring",
+      "type": "ellipse",
+      "size": [
+        300,
+        300
+      ],
+      "stroke": {
+        "color": "#22c55e",
+        "width": 10
+      },
+      "animate": {
+        "scale": [
+          [
+            0.25,
+            90,
+            "outCubic"
+          ],
+          [
+            0.95,
+            150
+          ]
+        ],
+        "opacity": [
+          [
+            0.25,
+            0,
+            "linear"
+          ],
+          [
+            0.3,
+            70,
+            "outQuad"
+          ],
+          [
+            0.95,
+            0
+          ]
+        ],
+        "strokeWidth": [
+          [
+            0.25,
+            18,
+            "outCubic"
+          ],
+          [
+            0.95,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "disc",
+      "type": "ellipse",
+      "size": [
+        300,
+        300
+      ],
+      "fill": "#22c55e",
+      "animate": {
+        "scale": [
+          [
+            0,
+            0,
+            "outBack"
+          ],
+          [
+            0.5,
+            100,
+            "inOutQuad"
+          ],
+          [
+            1.05,
+            100,
+            "outQuad"
+          ],
+          [
+            1.2,
+            94,
+            "outBack"
+          ],
+          [
+            1.55,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "name": "highlight",
+      "position": [
+        256,
+        256
+      ],
+      "shapes": [
+        {
+          "type": "ellipse",
+          "size": [
+            230,
+            230
+          ],
+          "position": [
+            -22,
+            -24
+          ],
+          "fill": {
+            "color": "#ffffff",
+            "opacity": 12
+          }
+        }
+      ],
+      "animate": {
+        "scale": [
+          [
+            0.05,
+            0,
+            "outBack"
+          ],
+          [
+            0.55,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "name": "check",
+      "type": "path",
+      "d": "M -66 6 L -20 50 L 70 -46",
+      "stroke": {
+        "color": "#ffffff",
+        "width": 32,
+        "cap": "round",
+        "join": "round"
+      },
+      "trim": {
+        "end": 0
+      },
+      "animate": {
+        "trimEnd": [
+          [
+            0.42,
+            0,
+            "inOutCubic"
+          ],
+          [
+            0.98,
+            100
+          ]
+        ],
+        "scale": [
+          [
+            0.95,
+            100,
+            "outQuad"
+          ],
+          [
+            1.12,
+            112,
+            "outBack"
+          ],
+          [
+            1.5,
+            100
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="mg.js"></script><script src="vendor/lottie.min.js"></script><script src="lf.js"></script>
+<style>
+  :root { --font: Inter, "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin: 0; overflow: hidden; background: transparent; }
+  #stage { position: absolute; inset: 0; font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--fg);
+    background: radial-gradient(ellipse 70% 70% at 50% 38%, var(--bg2), var(--bg) 75%); }
+  #wrap { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 0; transform-origin: 50% 50%; }
+  #card { position: relative; background: var(--card); border-radius: 64px; border: 1.5px solid var(--border);
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.06) inset; display: grid; place-items: center; }
+  #anim svg { display: block; }
+  #label { margin-top: 54px; font-size: 54px; font-weight: 800; letter-spacing: -0.025em; text-align: center; }
+  #sub { margin-top: 14px; font-size: 28px; font-weight: 500; color: var(--muted); text-align: center; }
+</style></head>
+<body><div id="stage"><div id="wrap"><div id="card"><div id="anim"></div></div><div id="label"></div><div id="sub"></div></div></div>
+<script>
+// card: the Lottie on an app-style card with an optional label, for socials / demos.
+// Spec: { lottie, label, sublabel, theme: "dark"|"light", background, cardColor, delay=0.35, loops=1, hold=0.9 }
+const S = lf.S, data = lf.dataOf(S);
+const light = S.theme === 'light';
+mg.applyTheme(Object.assign(light
+  ? { bg: '#e9edf5', bg2: '#ffffff', card: '#ffffff', border: 'rgba(15,23,42,.06)', fg: '#0f172a', muted: '#64748b' }
+  : { bg: '#07090d', bg2: '#1a2130', card: '#121722', border: 'rgba(255,255,255,.07)', fg: '#f4f6fb', muted: '#8a94a8' },
+  S.background ? { bg: S.background, bg2: S.background } : {}, S.cardColor ? { card: S.cardColor } : {}));
+const W = S.width || 1920, H = S.height || 1080;
+const hasText = !!(S.label || S.sublabel);
+const cardSize = Math.min(W * 0.62, H * (hasText ? 0.56 : 0.74));
+const card = document.getElementById('card');
+card.style.width = card.style.height = cardSize + 'px';
+const inner = cardSize * 0.78, fit = Math.min(inner / data.w, inner / data.h);
+const el = document.getElementById('anim');
+el.style.width = data.w * fit + 'px'; el.style.height = data.h * fit + 'px';
+document.getElementById('label').textContent = S.label || '';
+document.getElementById('sub').textContent = S.sublabel || '';
+const wrap = document.getElementById('wrap');
+const delay = S.delay ?? 0.35, loops = S.loops ?? 1, hold = S.hold ?? 0.9, OUT = 0.45;
+const D = delay + lf.secs(data) * loops + hold + OUT;
+let anim;
+window.MG = {
+  ready: lf.load(el, data).then(a => { anim = a; }),
+  duration: S.duration || D,
+  seek(t) {
+    const dur = S.duration || D;
+    const pin = mg.prog(t, 0, 0.6, 'outCubic'), pout = mg.prog(t, dur - OUT, OUT, 'inCubic');
+    wrap.style.transform = `translate(-50%,-50%) translateY(${(1 - pin) * 40 - pout * 20}px) scale(${mg.lerp(0.94, 1, pin) * (1 - 0.03 * pout)})`;
+    wrap.style.opacity = pin * (1 - pout);
+    const lp = mg.prog(t, delay + lf.secs(data) * 0.5, 0.6, 'outCubic');
+    for (const id of ['label', 'sub']) { const e = document.getElementById(id); e.style.opacity = lp; e.style.transform = `translateY(${(1 - lp) * 16}px)`; }
+    lf.show(anim, data, t - delay, loops);
+  },
+};
+</script></body></html>

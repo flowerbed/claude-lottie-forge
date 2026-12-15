@@ -1,0 +1,24 @@
+{
+  "name": "spinner",
+  "width": 512, "height": 512, "fps": 60, "duration": 1.4,
+  "layers": [
+    {
+      "name": "track",
+      "type": "ellipse", "size": [280, 280],
+      "stroke": { "color": "#6366f1", "width": 26, "opacity": 18 }
+    },
+    {
+      "name": "arc",
+      "type": "ellipse", "size": [280, 280],
+      "stroke": { "color": "#818cf8", "width": 26, "cap": "round" },
+      "rotation": 0,
+      "trim": { "start": 0, "end": 2 },
+      "animate": {
+        "rotation": [[0, 0, "linear"], [1.4, 450]],
+        "trimEnd": [[0, 2, "inOutCubic"], [0.7, 77, "hold"], [1.4, 77]],
+        "trimStart": [[0, 0, "hold"], [0.7, 0, "inOutCubic"], [1.4, 75]],
+        "strokeColor": [[0, "#818cf8", "inOutSine"], [0.7, "#c084fc", "inOutSine"], [1.4, "#818cf8"]]
+      }
+    }
+  ]
+}

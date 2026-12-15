@@ -1,0 +1,36 @@
+{
+  "name": "heart",
+  "width": 512, "height": 512, "fps": 60, "duration": 1.8,
+  "layers": [
+    {
+      "name": "ring",
+      "type": "ellipse", "size": [300, 300],
+      "stroke": { "color": "#fb7185", "width": 40 },
+      "animate": {
+        "scale": [[0.12, 20, "outCubic"], [0.7, 120]],
+        "strokeWidth": [[0.12, 60, "outCubic"], [0.7, 0]],
+        "opacity": [[0.1, 0, "linear"], [0.14, 100, "linear"], [0.7, 100]]
+      }
+    },
+    {
+      "name": "heart",
+      "type": "path",
+      "d": "M 0 92 C -30 66 -118 14 -118 -40 C -118 -82 -86 -106 -54 -106 C -28 -106 -10 -92 0 -72 C 10 -92 28 -106 54 -106 C 86 -106 118 -82 118 -40 C 118 14 30 66 0 92 Z",
+      "fill": "#f43f5e",
+      "position": [256, 266],
+      "animate": {
+        "scale": [[0.2, 0, "outBackStrong"], [0.62, 100, "inOutQuad"], [0.9, 100, "inOutSine"], [1.02, 108, "inOutSine"], [1.16, 100, "inOutSine"], [1.28, 105, "inOutSine"], [1.42, 100]],
+        "fillColor": [[0.2, "#fda4af", "outQuad"], [0.6, "#f43f5e"]]
+      }
+    },
+    {
+      "name": "shine",
+      "parent": "heart",
+      "position": [0, 0],
+      "type": "path", "d": "M -78 -50 C -78 -70 -64 -82 -48 -82",
+      "stroke": { "color": "#ffffff", "width": 16, "opacity": 70 },
+      "trim": { "end": 0 },
+      "animate": { "trimEnd": [[0.55, 0, "outCubic"], [0.9, 100]] }
+    }
+  ]
+}

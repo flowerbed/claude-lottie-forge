@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="mg.js"></script><script src="vendor/lottie.min.js"></script><script src="lf.js"></script>
+<style>
+  :root { --font: Inter, "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin: 0; overflow: hidden; background: transparent; }
+  #stage { position: absolute; inset: 0; font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--fg);
+    background: radial-gradient(ellipse 80% 80% at 50% 30%, var(--bg2), var(--bg) 80%); }
+  #title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.03em; }
+  #title small { display: block; font-size: 0.42em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 0.4em; }
+  .cell { position: absolute; background: var(--card); border: 1.5px solid var(--border); border-radius: 36px;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cell .a svg { display: block; }
+  .cell .l { font-size: 22px; font-weight: 650; color: var(--muted); letter-spacing: 0.01em; margin-top: 4px; }
+</style></head>
+<body><div id="stage"><div id="title"></div></div>
+<script>
+// grid: many Lotties at once, each looping, cells pop in with a stagger.
+// Spec: { items: [{ lottie, label }], columns, title, subtitle, theme: "dark"|"light", duration }
+const S = lf.S, items = S.items || [];
+const light = S.theme === 'light';
+mg.applyTheme(light
+  ? { bg: '#e8ecf4', bg2: '#ffffff', card: '#ffffff', border: 'rgba(15,23,42,.06)', fg: '#0f172a', muted: '#64748b' }
+  : { bg: '#07090d', bg2: '#161c29', card: '#111622', border: 'rgba(255,255,255,.07)', fg: '#f4f6fb', muted: '#8a94a8' });
+const W = S.width || 1920, H = S.height || 1080, n = items.length;
+const cols = S.columns || Math.min(n, Math.ceil(Math.sqrt(n * W / H)));
+const rows = Math.ceil(n / cols);
+const titleH = S.title ? H * 0.17 : 0;
+const m = Math.min(W, H) * 0.06, gap = Math.min(W, H) * 0.03;
+const cw = Math.min((W - 2 * m - (cols - 1) * gap) / cols, (H - titleH - 2 * m - (rows - 1) * gap) / rows);
+const gw = cols * cw + (cols - 1) * gap, gh = rows * cw + (rows - 1) * gap;
+const x0 = (W - gw) / 2, y0 = titleH + (H - titleH - gh) / 2;
+const title = document.getElementById('title');
+if (S.title) { title.innerHTML = `${S.title}${S.subtitle ? `<small>${S.subtitle}</small>` : ''}`; title.style.top = H * 0.06 + 'px'; title.style.fontSize = H * 0.06 + 'px'; }
+const cells = items.map((it, i) => {
+  const c = document.createElement('div'); c.className = 'cell';
+  const r = Math.floor(i / cols), k = i % cols;
+  const rowCount = r === rows - 1 ? n - r * cols : cols;           // centre a short last row
+  const rx = (W - (rowCount * cw + (rowCount - 1) * gap)) / 2;
+  Object.assign(c.style, { left: rx + k * (cw + gap) + 'px', top: y0 + r * (cw + gap) + 'px', width: cw + 'px', height: cw + 'px', borderRadius: cw * 0.16 + 'px' });
+  const a = document.createElement('div'); a.className = 'a';
+  const inner = cw * (it.label ? 0.66 : 0.8), fit = Math.min(inner / it.lottie.w, inner / it.lottie.h);
+  a.style.width = it.lottie.w * fit + 'px'; a.style.height = it.lottie.h * fit + 'px';
+  c.appendChild(a);
+  if (it.label) { const l = document.createElement('div'); l.className = 'l'; l.textContent = it.label; l.style.fontSize = Math.max(14, cw * 0.075) + 'px'; c.appendChild(l); }
+  document.getElementById('stage').appendChild(c);
+  return { c, a, it, t0: 0.15 + i * 0.07 };
+});
+const D = S.duration || Math.max(4, ...items.map(it => lf.secs(it.lottie) * 2)) + 0.6;
+window.MG = {
+  ready: Promise.all(cells.map(x => lf.load(x.a, x.it.lottie).then(an => { x.anim = an; }))),
+  duration: D,
+  seek(t) {
+    const out = mg.prog(t, D - 0.45, 0.45, 'inCubic');
+    title.style.opacity = mg.prog(t, 0, 0.6) * (1 - out);
+    title.style.transform = `translateY(${(1 - mg.prog(t, 0, 0.7, 'outCubic')) * 20}px)`;
+    for (const x of cells) {
+      const p = mg.prog(t, x.t0, 0.6, 'outBack');
+      x.c.style.opacity = mg.prog(t, x.t0, 0.3) * (1 - out);
+      x.c.style.transform = `translateY(${(1 - p) * 30}px) scale(${mg.lerp(0.85, 1, p) * (1 - 0.04 * out)})`;
+      lf.show(x.anim, x.it.lottie, t - x.t0 - 0.2, Infinity);
+    }
+  },
+};
+</script></body></html>

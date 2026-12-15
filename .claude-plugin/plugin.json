@@ -1,0 +1,8 @@
+{
+  "name": "lottie-forge",
+  "version": "1.0.0",
+  "description": "Claude writes real Lottie (bodymovin) JSON animations — icons, loaders, checkmarks, success/error states, arrows, sparkles — for apps and websites, and renders them to MP4, transparent MOV or GIF.",
+  "author": { "name": "AI Samson" },
+  "license": "MIT",
+  "keywords": ["claude-code", "skill", "lottie", "bodymovin", "animation", "icons", "loader", "micro-interactions", "motion-graphics"]
+}

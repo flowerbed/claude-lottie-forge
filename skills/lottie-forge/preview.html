@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lottie Forge preview</title>
+<!-- Works straight from file:// — lottie-web is vendored, examples come from a generated bundle.js -->
+<script src="templates/vendor/lottie.min.js"></script>
+<script src="examples/lottie/bundle.js"></script>
+<script src="out/lottie/bundle.js" onerror="void 0"></script>
+<style>
+  :root { --bg: #07090d; --card: #111622; --border: rgba(255,255,255,.07); --fg: #f4f6fb; --muted: #8a94a8; --accent: #818cf8;
+    font-family: Inter, "SF Pro Display", -apple-system, "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+  body.light { --bg: #eef1f7; --card: #ffffff; --border: rgba(15,23,42,.07); --fg: #0f172a; --muted: #64748b; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px 36px 8px; }
+  h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0 auto 0 0; }
+  h1 span { color: var(--muted); font-weight: 500; font-size: 16px; margin-left: 10px; }
+  button, select { font: inherit; font-size: 14px; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 20px 36px 60px; }
+  .cell { background: var(--card); border: 1px solid var(--border); border-radius: 28px; padding: 18px 18px 14px; display: flex; flex-direction: column; align-items: center; }
+  .anim { width: 100%; aspect-ratio: 1; }
+  .meta { width: 100%; display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; gap: 8px; }
+  .name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .drop { grid-column: 1 / -1; border: 2px dashed var(--border); border-radius: 28px; padding: 26px; text-align: center; color: var(--muted); }
+  body.dragging .drop { border-color: var(--accent); color: var(--fg); }
+  code { background: var(--card); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lottie Forge <span>every example, playing live in lottie-web</span></h1>
+  <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  <button id="play">Pause</button>
+  <button id="theme">Light</button>
+</header>
+<main id="grid">
+  <div class="drop">Drop any Lottie <code>.json</code> here to preview it. Rebuild the examples with <code>node scripts/build.mjs examples/*.json examples/*.mjs --outdir examples/lottie --bundle</code></div>
+</main>
+<script>
+const grid = document.getElementById('grid'), drop = grid.querySelector('.drop');
+const anims = [];
+function add(name, data) {
+  const cell = document.createElement('div'); cell.className = 'cell';
+  const box = document.createElement('div'); box.className = 'anim';
+  const secs = ((data.op - data.ip) / data.fr).toFixed(2);
+  const kb = (JSON.stringify(data).length / 1024).toFixed(1);
+  cell.innerHTML = `<div class="meta"><span class="name"></span><span class="info">${data.w}×${data.h} · ${secs}s · ${kb} KB</span></div>`;
+  cell.querySelector('.name').textContent = name;
+  cell.prepend(box);
+  grid.insertBefore(cell, drop);
+  const a = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data });
+  a.setSpeed(Number(document.getElementById('speed').value));
+  anims.push(a);
+}
+const all = Object.assign({}, window.LOTTIE_EXAMPLES || {}, window.LOTTIE_OUT || {});
+for (const [name, data] of Object.entries(all)) add(name, data);
+document.getElementById('speed').onchange = e => anims.forEach(a => a.setSpeed(Number(e.target.value)));
+let playing = true;
+document.getElementById('play').onclick = e => { playing = !playing; anims.forEach(a => playing ? a.play() : a.pause()); e.target.textContent = playing ? 'Pause' : 'Play'; };
+document.getElementById('theme').onclick = e => { document.body.classList.toggle('light'); e.target.textContent = document.body.classList.contains('light') ? 'Dark' : 'Light'; };
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('dragging'); });
+addEventListener('dragleave', () => document.body.classList.remove('dragging'));
+addEventListener('drop', async e => {
+  e.preventDefault(); document.body.classList.remove('dragging');
+  for (const f of e.dataTransfer.files) { try { add(f.name.replace(/\.json$/, ''), JSON.parse(await f.text())); } catch (err) { alert(`${f.name}: ${err.message}`); } }
+});
+</script>
+</body>
+</html>

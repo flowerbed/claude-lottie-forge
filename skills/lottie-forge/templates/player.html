@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="mg.js"></script><script src="vendor/lottie.min.js"></script><script src="lf.js"></script>
+<style>
+  html, body { margin: 0; overflow: hidden; background: transparent; }
+  #stage { position: absolute; inset: 0; background: var(--bg); display: grid; place-items: center; }
+  #anim { position: relative; }
+  #anim svg { display: block; }
+</style></head>
+<body><div id="stage"><div id="anim"></div></div>
+<script>
+// player: one Lottie, fitted to the frame. Spec: { lottie | <raw lottie>, background, padding=0.1, loops=1, hold=0.6 }
+const S = lf.S, data = lf.dataOf(S);
+mg.applyTheme({ bg: S.background || '#0e1014' });
+const W = S.width || 1080, H = S.height || 1080, pad = S.padding ?? 0.1;
+const fit = Math.min(W * (1 - 2 * pad) / data.w, H * (1 - 2 * pad) / data.h);
+const el = document.getElementById('anim');
+el.style.width = data.w * fit + 'px'; el.style.height = data.h * fit + 'px';
+const loops = S.loops ?? 1, hold = S.hold ?? 0.6;
+let anim;
+window.MG = {
+  ready: lf.load(el, data).then(a => { anim = a; }),
+  duration: lf.secs(data) * loops + hold,
+  seek(t) { lf.show(anim, data, t, loops); },
+};
+</script></body></html>
